@@ -412,7 +412,7 @@ Why is the host name of a registered host rotating among different names?::
 This behavior happens when different hosts with the same machine ID are registered with {trento}. Machine IDs must be unique across the {trento} landscape. For more information, see <<sec-trento-agent-requirements>>.
 
 A decommissioned {sap} system or {hana} database still appears in the console. How can I remove it?::
-An easy way to remove a decommissioned {sap} system or {hana} database is to stop the {tragent} in all the relevant hosts and clean them up from the console. But this also removes the host. 
+An easy way to remove a decommissioned {sap} system or {hana} database is to stop the {tragent} in all the relevant hosts and clean them up from the console. But this also removes the hosts.
 +
 If you plan to continue using these hosts then you must uninstall the decommissioned {sap} system or {hana} database following the corresponding {sap} procedure. Once uninstalled, the instances show as not found and you can remove them from the console. For more information, see <<sec-housekeeping>>.
 
