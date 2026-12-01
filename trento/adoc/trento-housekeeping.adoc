@@ -2,9 +2,9 @@ include::product-attributes.adoc[]
 
 [[sec-housekeeping]]
 === Cleaning up hosts and instances
-:revdate: 2026-11-27
+:revdate: 2026-12-01
 
-Housekeeping removes hosts that stop reporting and instances that {trento} no longer discovers from the {tr_web} console. Because these components otherwise remain visible with their last known data, the *Clean up* button appears in the console so you can prevent clutter and keep your overviews accurate. 
+Housekeeping lets you remove from the {tr_web} console hosts whose agents stopped reporting and discovered instances that {trento} can no longer find. Until removed, hosts remain visible in stale status with their last known data, and instances remain visible in *not found* status. In these situations, a *Clean up* button appears in the console so you can keep the information in the UI up to date.
 
 Performing housekeeping actions requires the `cleanup:all` permission.
 

@@ -1,11 +1,11 @@
 include::product-attributes.adoc[]
 
 [[sec-trento-use-webconsole]]
-[revdate="2026-11-27"]
+[revdate="2026-12-01"]
 [description="Use the Trento Web console to monitor your SAP landscape, investigate issues and keep the displayed information accurate and organized"]
 == Monitoring the {sap} landscape
 
-{tr_web} combines the individual values of your {sap} landscape into one aggregated health value per host, cluster, {hana} database and {sap} system. You can therefore use the {tr_web} console to identify which parts of your {sap} landscape need attention. You can also keep the displayed landscape information accurate and organized as your environment evolves, with features such as housekeeping or tagging.
+{tr_web} combines the data collected from your {sap} landscape into one aggregated health value per host, cluster, {hana} database and {sap} system. You can therefore use the {tr_web} console to identify which parts of your {sap} landscape need attention. You can also keep the displayed landscape information accurate and organized as your environment evolves, with features such as housekeeping or tagging.
 
 The left sidebar of the {tr_web} console provides access to the following views and options:
 
@@ -354,7 +354,7 @@ When you find a stale value, verify the reporting path before you investigate th
 
 Once the agent reports again, {tr_web} replaces the stale value with the current one and removes the clock marker.
 
-If the agent does not report again, for example, because the host was decommissioned, you can remove the host and its components from the console. For more information, see <<sec-housekeeping>>.
+If the agent is not expected to report again, for example, because the host was decommissioned, you can remove the host and all the components discovered on it from the console. For more information, see <<sec-housekeeping>>.
 
 [[sec-trento-finding-health-issue]]
 === Finding the cause of a health issue
@@ -411,8 +411,10 @@ While {tr_web} shows when updates are missing and flags the health as a _warning
 Why is the host name of a registered host rotating among different names?::
 This behavior happens when different hosts with the same machine ID are registered with {trento}. Machine IDs must be unique across the {trento} landscape. For more information, see <<sec-trento-agent-requirements>>.
 
-A decommissioned host, {sap} system or {hana} database still appears in the console. How can I remove it?::
-{tr_web} displays components with their last known data until you clean them up. Use the *Clean up* button in the overview or details view of the affected host, {sap} system or {hana} database. For more information, see <<sec-housekeeping>>.
+A decommissioned {sap} system or {hana} database still appears in the console. How can I remove it?::
+An easy way to remove a decommissioned {sap} system or {hana} database is to stop the {tragent} in all the relevant hosts and clean them up from the console. But this also removes the host. 
++
+If you plan to continue using these hosts then you must uninstall the decommissioned {sap} system or {hana} database following the corresponding {sap} procedure. Once uninstalled, the instances show as not found and you can remove them from the console. For more information, see <<sec-housekeeping>>.
 
 Which data should be collected before reporting an issue with {trento} itself?::
 For information on which data to collect for support, see <<trento-report-issue>>.
