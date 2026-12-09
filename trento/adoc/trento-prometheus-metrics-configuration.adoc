@@ -4,31 +4,28 @@ include::product-attributes.adoc[]
 === {prometheus} metrics configuration in {tragent}
 :revdate: 2026-12-10
 
-{trento} collects system metrics (CPU, memory) using different exporters depending on the operating system version:
+The following {tragent} parameters define how {prometheus} collects metrics from the host. You can set them in `/etc/trento/agent.yaml`.
 
-* **{sles4sap} 15**: Uses `node_exporter` in pull mode by default.
-* **{sles4sap} 16**: Uses {grafana} Alloy in push mode.
+The parameters you need depend on the collection mode:
 
-[NOTE]
-====
-{sles4sap} 15 SP7 also provides {grafana} Alloy as an optional package. Users who prefer to use Alloy on {sles4sap} 15 SP7 can manually install and configure it following the same procedure described for {sles4sap} 16.
-====
-
-When using {grafana} Alloy (on {sles4sap} 16 or optionally on {sles4sap} 15 SP7), additional configuration is required. See <<configuring-alloy>>.
+* *Pull mode* (`node_exporter`): the default on {sles4sap} 15. See <<sec-prometheus-pull-mode-parameters-node-exporter>>.
+* *Push mode* ({grafana} Alloy): required on {sles4sap} 16 and optional on {sles4sap} 15 SP7. See <<sec-prometheus-push-mode-parameters-grafana-alloy>>.
++
+Push mode also requires {grafana} Alloy to be installed and configured on the host. See <<configuring-alloy>>.
 
 The following parameters control the metrics collection behavior:
 
-`prometheus-mode`:: Determines how metrics are collected. Valid values are `pull` (default) for `node_exporter`-based collection, or `push` for {grafana} Alloy-based collection.
+`prometheus-mode`:: Determines how metrics are collected. Valid values are `pull` or `push`.
 
 `prometheus-exporter-name`:: The name used to identify the exporter in {prometheus}. Defaults to `node_exporter` in pull mode or `grafana_alloy` in push mode.
 
-[[sec-prometheus-pull-mode-parameters-sles4sap15]]
-==== Pull mode parameters ({sles4sap} 15)
+[[sec-prometheus-pull-mode-parameters-node-exporter]]
+==== Pull mode parameters (`node_exporter`)
 
-The following parameters apply when `prometheus-mode` is set to `pull` (the default):
+The following parameters apply when `prometheus-mode` is set to `pull` (the default in {sles4sap} 15 SP7):
 
 `prometheus-node-exporter-target`:: Specifies IP address and port for the node exporter as `<ip_address>:<port>`. In situations where the host has multiple IP addresses and/or the exporter is listening to a port different from the default one, configuring this setting enables {prometheus} to connect to the correct IP address and port of the host. If not set, {prometheus} uses the lowest IPv4 address discovered in the host with default port 9100.
-
++
 [NOTE]
 ====
 The legacy parameter name `node-exporter-target` is still supported for backward compatibility.
