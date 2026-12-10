@@ -1,7 +1,7 @@
 include::product-attributes.adoc[]
 
 [[trento-report-issue]]
-[revdate="2026-10-15"]
+[revdate="2026-12-10"]
 [description="Learn how to effectively report Trento issues by opening a support case and collecting essential diagnostic data from the server and relevant agents"]
 == Reporting an issue
 
@@ -15,9 +15,11 @@ or through the corresponding vendor, depending on their licensing model.
 
 * Report the problems under {sles4sap}{nbsp}15 or 16 and component trento.
 
-* Specify the relevant deployment option for {trserver}: {k8s}, or systemd deployment.
+* Specify the relevant deployment option for {trserver}: {k8s}, systemd, or {ansible} deployment.
 
-* Depending on your deployment type, use the corresponding procedure to collect and provide either <<collecting-server-diagnostic-data-k3s, K3s server diagnostic data>> or <<collecting-server-diagnostic-data-systemd, systemd server diagnostic data>>.
+* Depending on your deployment type, use the corresponding procedure to collect and provide {trserver} diagnostic data: 
+** <<collecting-server-diagnostic-data-k3s>>
+** <<collecting-server-diagnostic-data-systemd>>
 +
 [NOTE]
 ====
@@ -121,13 +123,13 @@ kubectl logs POD_NAME
 .. Save the generated pod descriptions and log outputs to text files to send to support.
 
 [[collecting-server-diagnostic-data-systemd]]
-=== Collecting {trserver} diagnostic data: systemd deployments
+=== Collecting {trserver} diagnostic data: systemd and {ansible} deployments
 
-For systemd environments, provide the output of the {trento} support plug-in, which automates the collection of logs and relevant runtime information on the server side.
+For systemd and {ansible} environments, provide the output of the {trento} support plug-in, which automates the collection of logs and relevant runtime information on the server side.
 
 [.procedure]
 
-. Install the plug-in package:
+. Ensure the plug-in package is installed:
 +
 [source,bash]
 ----

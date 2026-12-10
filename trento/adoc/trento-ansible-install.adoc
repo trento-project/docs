@@ -2,7 +2,7 @@ include::product-attributes.adoc[]
 
 [[sec-ansible-deployment]]
 === Automated Installation with {ansible}
-:revdate: 2026-07-30
+:revdate: 2026-12-10
 
 You can perform an automated installation of {trento} using RPM packages with {ansible} playbooks provided by the `ansible-trento` package.
 
@@ -345,18 +345,6 @@ all:
   vars:
     supportutils_enabled: false
 ----
-
-[[ansible-support-archive]]
-===== Generating a support archive
-
-After the playbook runs, generate a support archive on any installed host with:
-
-[source,console,subs="attributes"]
-----
-{sudo} supportconfig
-----
-
-The resulting tarball includes the {trento}-specific data collected by the plug-in and can be attached to {suse} support cases.
 
 [[ansible-cleanup]]
 ===== Cleanup behavior
