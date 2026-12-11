@@ -1,0 +1,5 @@
+:revdate: 2026-12-11
+
+The examples use the `trento` namespace.
+If your installation uses another namespace, use that namespace instead.
+Earlier versions of this guide installed to the `default` namespace.

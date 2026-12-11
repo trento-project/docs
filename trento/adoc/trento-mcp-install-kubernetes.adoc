@@ -2,9 +2,11 @@ include::product-attributes.adoc[]
 
 [[sec-trento-mcp-server-k8s]]
 ===== {k8s} deployment of {tr_mcp}
-:revdate: 2026-09-21
+:revdate: 2026-12-11
 
 include::partials/kubernetes-placeholders.adoc[]
+
+include::partials/kubernetes-namespace.adoc[]
 
 ====== Enable the {tr_mcp}
 
@@ -14,6 +16,8 @@ When installing {trserver} following the instructions in <<sec-trento-k8s-deploy
 [source,bash]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
+  --create-namespace \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true
@@ -28,7 +32,7 @@ The {tr_mcp} will automatically connect to the {tr_web} and {tr_wanda} internal 
 +
 [source,bash]
 ----
-kubectl get pods -l app.kubernetes.io/name=mcp-server
+kubectl get pods --namespace trento -l app.kubernetes.io/name=mcp-server
 ----
 +
 Example output:
@@ -43,7 +47,7 @@ trento-server-mcp-server-xxxxxxxxxx-xxxxx  1/1     Running   0          2m
 +
 [source,bash]
 ----
-kubectl logs -l app.kubernetes.io/name=mcp-server
+kubectl logs --namespace trento -l app.kubernetes.io/name=mcp-server
 ----
 
 . Check the {tr_mcp} health endpoints:
@@ -51,8 +55,8 @@ kubectl logs -l app.kubernetes.io/name=mcp-server
 [source,bash]
 ----
 # Expose the health check port from the Pod, as it is not exposed as a Kubernetes Service.
-kubectl port-forward --namespace default \
-  $(kubectl get pods --namespace default -l app.kubernetes.io/name=mcp-server -o jsonpath="{.items[0].metadata.name}") \
+kubectl port-forward --namespace trento \
+  $(kubectl get pods --namespace trento -l app.kubernetes.io/name=mcp-server -o jsonpath="{.items[0].metadata.name}") \
   8080:8080
 ----
 +
@@ -95,6 +99,7 @@ To customize the ingress configuration in a basic K3s installation, run the comm
 [source,bash,subs="attributes"]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true \
@@ -115,6 +120,7 @@ The default log level is `info`. Adjust it for debugging:
 [source,bash]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true \
@@ -131,6 +137,7 @@ For production deployments with different resource requirements:
 [source,bash]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true \
@@ -150,6 +157,7 @@ Health check probes are enabled by default. To disable them if needed, run the f
 [source,bash]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true \
@@ -166,6 +174,7 @@ Below is a complete example that configures external access via a custom ingress
 [source,bash,subs="attributes"]
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin={tr_server_url_https} \
   --set trento-web.adminUser.password=SecurePassword123 \
   --set trento-mcp-server.enabled=true \
