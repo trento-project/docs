@@ -2,7 +2,7 @@ include::product-attributes.adoc[]
 
 [[sec-trento-k8s-deployment]]
 ==== {k8s} deployment
-:revdate: 2026-09-24
+:revdate: 2026-12-11
 
 include::partials/kubernetes-placeholders.adoc[]
 
@@ -24,9 +24,7 @@ Search for Traefik link:https://github.com/search?q=repo%3Atrento-project%2Fhelm
 
 [NOTE]
 ====
-The examples in this section do not specify a {k8s} namespace for simplicity. By default, {helm} installs to the `default` namespace.
-
-For production deployments, create and use a dedicated namespace.
+The examples in this section install {trserver} in the `trento` namespace. Create the namespace before you install {trserver}.
 
 Example:
 [source,bash]
@@ -64,6 +62,7 @@ curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bas
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set prometheus.enabled=false
@@ -143,6 +142,7 @@ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set prometheus.enabled=false
@@ -165,7 +165,7 @@ Enables or disables the deployment of Prometheus. For more information, see <<se
 ====
 [source,bash]
 ----
-watch kubectl get pods
+watch kubectl get pods --namespace trento
 ----
 ====
 +
@@ -177,12 +177,15 @@ All pods must be in the ready and running state.
 [[sec-trento-deploying-trento-on-selected-nodes]]
 ===== Deploying {trserver} on selected nodes
 
+include::partials/kubernetes-namespace.adoc[]
+
 If you use a multi-node {k8s} cluster, it is possible to deploy {trserver} images on selected nodes by specifying the field `nodeSelector` in the helm upgrade command as follows:
 ====
 [source,bash]
 ----
  helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set postgresql.primary.nodeSelector.LABEL=VALUE \
@@ -202,7 +205,7 @@ the communication between the {tragent} and the {trserver}, which is already sec
 
 [IMPORTANT]
 ====
-If you installed the {trserver} in a dedicated namespace, add `--namespace NAMESPACE` to both commands. The TLS secret must be in the same namespace as the {trserver}.
+The commands use the `trento` namespace. If you installed {trserver} in another namespace, replace `trento` in both commands. The TLS secret must be in the same namespace as the {trserver}.
 ====
 
 *Requirements:*
@@ -217,6 +220,7 @@ To configure SSL termination:
 [source,bash]
 ----
 kubectl create secret tls trento-tls \
+   --namespace trento \
    --cert=trento.crt \
    --key=trento.key
 ----
@@ -227,6 +231,7 @@ kubectl create secret tls trento-tls \
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set 'trento-web.ingress.tls[0].secretName=trento-tls' \

@@ -1,7 +1,7 @@
 include::product-attributes.adoc[]
 
 [[trento-report-issue]]
-[revdate="2026-10-15"]
+[revdate="2026-12-11"]
 [description="Learn how to effectively report Trento issues by opening a support case and collecting essential diagnostic data from the server and relevant agents"]
 == Reporting an issue
 
@@ -34,9 +34,11 @@ For K3s ({k8s}) deployments, provide the output of the {trento} support script, 
 Before proceeding, ensure your host meets the following requirements:
 
 * A {sles4sap} 15 SP4 or higher is installed.
-* Packages `jq` and `yq` are installed.
+* Packages `jq` and `yq` are installed. The `yq` package is available in {ph}. On {sles4sap} 15 SP4 and SP5, you can also use the `python3-yq` package of the SAP Applications module.
 * Helm is installed.
 * `kubectl` is installed and connected to the {k8s} cluster where {trserver} is running.
+
+include::partials/kubernetes-namespace.adoc[]
 
 [.procedure]
 
@@ -62,10 +64,25 @@ trento-support --output file-tgz --collect all
 The script accepts the following options:
 
 * `-o`, `--output` Output type (`stdout`, `file`, `file-tgz`)
-* `-c`, `--collect`  Collection options (`configuration`, `base`, `kubernetes`, `all`)
-* `-r`, `--release-name` Release name to use for the chart installation. Default is `trento-server`
-* `-n`, `--namespace` {k8s} namespace used when installing the chart. Default is `default`
+* `-c`, `--collect`  Collection options (`base`, `kubernetes`, `all`)
+* `-r`, `--release-name` Release name to use for the chart installation. Default is `trento-server`. You can also set it with the `TRENTO_CHART_RELEASE_NAME` environment variable
+* `-n`, `--namespace` {k8s} namespace used when installing the chart. Default is `trento`. You can also set it with the `TRENTO_K8S_NAMESPACE` environment variable
 * `--help` Shows help messages
+
+If `helm status` fails for the release, the script shows the Helm error and the variables to set, and exits with an error.
+With `--collect all`, it still collects the other sections first.
+====
++
+[NOTE]
+====
+If you run `supportconfig` on the K3s host, the {trento} support plug-in also runs `trento-support --output stdout --collect all` and adds its output to the `supportconfig` archive.
+`sudo` does not pass environment variables to `supportconfig`.
+If {trserver} uses another release or namespace, set the variables in the `sudo` command:
+
+[source,bash]
+----
+sudo TRENTO_CHART_RELEASE_NAME=RELEASE_NAME TRENTO_K8S_NAMESPACE=NAMESPACE supportconfig
+----
 ====
 
 .. Save the generated archive file to send to support.
@@ -90,32 +107,34 @@ chmod +x dump_scenario_from_k8.sh
 +
 [source,bash]
 ----
-./dump_scenario_from_k8.sh --name SCENARIO_NAME --path PATH
+./dump_scenario_from_k8.sh --name SCENARIO_NAME --path PATH --namespace trento
 ----
 
 .. Package all generated JSON files found under `PATH/scenarios/SCENARIO_NAME` to send to support.
 
 . Collect pod descriptions and logs to provide additional context and details for support.
+The output of the support script already contains the pod descriptions, the logs of the {trserver} components and the {k8s} events.
+Use the following commands to collect the details of a specific pod.
 
 .. List the pods running in {k8s} cluster to view their statuses and names:
 +
 [source,bash]
 ----
-kubectl get pods
+kubectl get pods --namespace trento
 ----
 
 .. Retrieve the description of a pod:
 +
 [source,bash]
 ----
-kubectl describe pod POD_NAME
+kubectl describe pod POD_NAME --namespace trento
 ----
 
 .. Retrieve the log of a pod:
 +
 [source,bash]
 ----
-kubectl logs POD_NAME
+kubectl logs POD_NAME --namespace trento
 ----
 
 .. Save the generated pod descriptions and log outputs to text files to send to support.

@@ -2,7 +2,7 @@ include::product-attributes.adoc[]
 
 [[sec-trento-mcp-config]]
 ==== Configuring {tr_mcp}
-:revdate: 2026-09-21
+:revdate: 2026-12-11
 
 This section provides an overview of how to configure the {tr_mcp} depending on the deployment method.
 
@@ -265,12 +265,15 @@ The readiness endpoint performs comprehensive health checks, including:
 [[sec-trento-mcp-k3s-health-helm]]
 ====== Enable Health Checks with {helm} on a {k8s} deployment
 
+include::partials/kubernetes-namespace.adoc[]
+
 Enable health checks when deploying on {k8s} with {helm}:
 
 [source,console,subs="attributes"]
 ----
 helm upgrade \
   --install trento-server oci://registry.suse.com/trento/trento-server \
+  --namespace trento \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true \
@@ -278,7 +281,7 @@ helm upgrade \
   --set TRENTO_MCP_HEALTH_PORT={tr_mcp_health_port}
 ----
 
-The health port is internal to the {k8s} cluster. To reach it from the host running {k8s}, forward the Pod port. Replace `NAMESPACE` with your target namespace (Helm defaults to `default`).
+The health port is internal to the {k8s} cluster. To reach it from the host running {k8s}, forward the Pod port. Replace `NAMESPACE` with the namespace of your installation (`trento` in the installation examples).
 
 [source,console]
 ----
