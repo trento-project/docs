@@ -17,7 +17,6 @@ When installing {trserver} following the instructions in <<sec-trento-k8s-deploy
 ----
 helm upgrade --install trento-server oci://registry.suse.com/trento/trento-server \
   --namespace trento \
-  --create-namespace \
   --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
   --set trento-web.adminUser.password=ADMIN_PASSWORD \
   --set trento-mcp-server.enabled=true

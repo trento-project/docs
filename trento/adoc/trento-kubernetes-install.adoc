@@ -24,8 +24,18 @@ Search for Traefik link:https://github.com/search?q=repo%3Atrento-project%2Fhelm
 
 [NOTE]
 ====
-The examples in this section install {trserver} in the `trento` namespace.
-The `--create-namespace` option creates the namespace if it does not exist.
+The examples in this section install {trserver} in the `trento` namespace. Create the namespace before you install {trserver}.
+
+Example:
+[source,bash]
+----
+kubectl create namespace trento
+helm upgrade \
+   --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
+   ...
+
+----
 ====
 
 [NOTE]
@@ -53,7 +63,6 @@ curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bas
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
    --namespace trento \
-   --create-namespace \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set prometheus.enabled=false
@@ -134,7 +143,6 @@ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
    --namespace trento \
-   --create-namespace \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set prometheus.enabled=false
@@ -178,7 +186,6 @@ If you use a multi-node {k8s} cluster, it is possible to deploy {trserver} image
  helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
    --namespace trento \
-   --create-namespace \
    --set global.trentoWeb.origin=TRENTO_SERVER_HOSTNAME \
    --set trento-web.adminUser.password=ADMIN_PASSWORD \
    --set postgresql.primary.nodeSelector.LABEL=VALUE \
