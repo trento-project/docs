@@ -1,7 +1,7 @@
 include::product-attributes.adoc[]
 
 [[trento-report-issue]]
-[revdate="2026-12-10"]
+[revdate="2026-12-11"]
 [description="Learn how to effectively report Trento issues by opening a support case and collecting essential diagnostic data from the server and relevant agents"]
 == Reporting an issue
 
@@ -17,9 +17,10 @@ or through the corresponding vendor, depending on their licensing model.
 
 * Specify the relevant deployment option for {trserver}: {k8s}, systemd, or {ansible} deployment.
 
-* Depending on your deployment type, use the corresponding procedure to collect and provide {trserver} diagnostic data: 
+* Depending on your deployment type, use the corresponding procedure to collect and provide {trserver} diagnostic data:
 ** <<collecting-server-diagnostic-data-k3s>>
 ** <<collecting-server-diagnostic-data-systemd>>
+
 +
 [NOTE]
 ====
@@ -139,7 +140,10 @@ zypper install supportutils-plugin-trento
 
 . Run the `supportconfig` command to call the plug-in. For more information on how to run this command, see https://documentation.suse.com/smart/systems-management/html/supportconfig/index.html.
 +
-NOTE: In systemd scenarios, the {trento} support plug-in also generates a scenario dump when you run it.
+[NOTE]
+====
+In systemd and {ansible} deployments, the {trento} support plug-in also generates a scenario dump when you run it.
+====
 
 . Save the generated output to send to support for analysis.
 

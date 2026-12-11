@@ -1,9 +1,10 @@
 include::product-attributes.adoc[]
 
 [[sec-trento-uninstallation]]
-[revdate="2026-10-15"]
-[description="Learn how to safely uninstall the Trento Server and Trento Agent from your SAP infrastructure using Helm commands or standard package management tools"]
+[revdate="2026-12-11"]
+[description="Learn how to safely uninstall the Trento Server and Trento Agent from your SAP infrastructure using Helm, Ansible or standard package management tools"]
 == Uninstallation
 
 include::trento-uninstall-trento-server.adoc[]
+include::trento-uninstall-ansible.adoc[]
 include::trento-uninstall-trento-agent.adoc[]

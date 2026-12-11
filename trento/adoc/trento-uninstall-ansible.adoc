@@ -1,0 +1,18 @@
+include::product-attributes.adoc[]
+
+[[sec-trento-uninstall-ansible]]
+=== Uninstalling {trserver} deployed with {ansible}
+:revdate: 2026-12-11
+
+To revert a {trserver} installation that you performed with the {ansible} playbooks, run the `cleanup` playbook with the inventory that you used for the installation:
+
+[source,console]
+----
+ansible-playbook -i PATH_TO_INVENTORY suse.trento.cleanup
+----
+
+The playbook reverts only a subset of the installation. It does not remove installed packages, except for the {trento}-specific `supportutils-plugin-trento` package. The base `supportutils` package is intentionally retained, because it is general-purpose {suse} tooling that other diagnostic workflows may rely on.
+
+For full details, see the link:https://github.com/trento-project/ansible/blob/main/cleanup.yml[code] of the playbook.
+
+To remove {tragent}s, see <<sec-trento-uninstall-trentoagent>>.
