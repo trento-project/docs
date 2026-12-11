@@ -2,11 +2,10 @@ include::product-attributes.adoc[]
 
 [[sec-trento-uninstall-trentoserver]]
 === Uninstalling {trserver}
-:revdate: 2025-06-10
-
+:revdate: 2026-12-11
 
 The procedure to uninstall the {trserver} depends on the deployment
-type: {k8s} or systemd. The section covers {k8s}
+type: {k8s}, systemd, or {ansible}. The section covers {k8s}
 deployments.
 
 If {trserver} was deployed manually, you need to uninstall it manually.
@@ -19,3 +18,5 @@ to uninstall it as follows:
 helm uninstall trento-server
 ----
 ====
+
+If {trserver} was deployed with {ansible}, see <<sec-trento-uninstall-ansible>>.

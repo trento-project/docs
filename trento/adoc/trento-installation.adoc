@@ -5,13 +5,15 @@ include::product-attributes.adoc[]
 [description="Learn how to install the Trento Server and Trento Agent using Kubernetes, systemd or Ansible playbooks to effectively monitor your SAP infrastructure"]
 == Installation
 
-// [NOTE] --> THIS WILL BE UNCOMMENTED AFTER THE CLEAN-UP OF INSTALLATION CHAPTER
-// .Advanced deployment configuration
-// ====
-// The installation instructions guide you through configuring only the required options.
+To start monitoring your {sap} landscape, install {trserver} and then install {tragent} on each {sap} host. You can deploy {trserver} on a {k8s} cluster or install it from RPM packages as systemd services. To automate installing both {trserver} and the agents, use the provided {ansible} playbooks.
 
-// You can also configure additional features during or after the installation. To configure these features during your initial installation rather than adjusting them later, review the relevant sections in <<sec-trento-initial-config>> and <<sec-trento-core-features>>.
-// ====
+[NOTE]
+.Advanced deployment configuration
+====
+The installation instructions guide you through configuring only the required options.
+
+You can also configure additional features during or after the installation. To configure these features during your initial installation rather than adjusting them later, review the relevant sections in <<sec-trento-initial-config>> and <<sec-trento-administration>>.
+====
 
 include::trento-install-server.adoc[]
 include::trento-install-agents.adoc[]
