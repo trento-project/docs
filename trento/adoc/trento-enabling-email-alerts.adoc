@@ -2,7 +2,7 @@ include::product-attributes.adoc[]
 
 [[sec-enabling-email-alerts]]
 === Enabling email alerts
-:revdate: 2026-09-24
+:revdate: 2026-12-11
 
 The email alerting feature notifies the {sap} Basis administrator about important changes in the {sap} Landscape being monitored by {trento}.
 
@@ -54,12 +54,15 @@ You can manage your email alerting configuration directly within the {tr_web} co
 [[email-alerts-k8s]]
 ==== Enabling email alerts on {k8s} deployments
 
+include::partials/kubernetes-namespace.adoc[]
+
 For {k8s} deployments, use the `helm upgrade` command to enable email alerts:
 
 [source,bash]
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set trento-web.alerting.enabled=true \
    --set trento-web.alerting.smtpServer=YOUR_SMTP_SERVER \
    --set trento-web.alerting.smtpPort=YOUR_SMTP_PORT \

@@ -2,7 +2,7 @@ include::product-attributes.adoc[]
 
 [[sec-configuring-log-levels]]
 === Configuring log levels
-:revdate: 2026-09-07
+:revdate: 2026-12-11
 
 You can adjust the level of detail that {trserver} components write to their logs to manage disk space, capture more detailed information, for example for troubleshooting purposes, or to reduce log noise. The available log levels are `debug`, `info`, `warning` and `error`, and the default level is `info` for every component and deployment type. You can change log levels for {tr_web}, {tr_wanda} and {tr_mcp}.
 
@@ -50,12 +50,15 @@ After the diagnostic data is collected, we recommend setting the level back to `
 
 For {k8s} deployments, use the `helm upgrade` command to set the log level.
 
+include::partials/kubernetes-namespace.adoc[]
+
 * To use the same log level for {tr_web} and {tr_wanda}, set `global.logLevel`:
 +
 [source,bash]
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set global.logLevel=warning \
    ...
 ----
@@ -66,6 +69,7 @@ helm upgrade \
 ----
 helm upgrade \
    --install trento-server oci://registry.suse.com/trento/trento-server \
+   --namespace trento \
    --set trento-web.logLevel=info \
    --set trento-wanda.logLevel=debug \
    ...
