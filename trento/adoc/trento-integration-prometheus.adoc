@@ -1,7 +1,7 @@
 include::product-attributes.adoc[]
 
 [[sec-prometheus-integration]]
-[revdate="2026-10-15"]
+[revdate="2026-12-10"]
 [description="Learn how to integrate Prometheus in Trento to collect and visualize memory, CPU, filesystem and swap metrics across SAP infrastructure hosts"]
 == {prometheus} integration
 
@@ -16,9 +16,17 @@ Note that metrics are stored in UTC in {prometheus} Server; the web UI converts 
 
 * **{sles4sap} 16**: Uses {grafana} Alloy in *push mode*. Alloy collects metrics locally and pushes them to the {prometheus} remote write endpoint.
 
-NOTE: {sles4sap} 15 SP7 also provides {grafana} Alloy as an optional package. Users who prefer to use Alloy on {sles4sap} 15 SP7 can manually install and configure it following the same procedure described for {sles4sap} 16.
+[NOTE]
+====
+{sles4sap} 15 SP7 also provides {grafana} Alloy as an optional package. Users who prefer to use Alloy on {sles4sap} 15 SP7 can manually install and configure it following the same procedure described for {sles4sap} 16.
+====
 
-NOTE: In environments where at least one host uses {grafana} Alloy (either {sles4sap} 16 or {sles4sap} 15 SP7 with Alloy manually configured), you must enable the {prometheus} remote write endpoint. See <<enabling-remote-write>> for details.
+[NOTE]
+====
+In environments where at least one host uses {grafana} Alloy (either {sles4sap} 16 or {sles4sap} 15 SP7 with Alloy manually configured), you must enable the {prometheus} remote write endpoint. See <<enabling-remote-write>> for details.
+====
+
+For the list of the {tragent} parameters that configure {prometheus} metrics collection on each host, see <<sec-prometheus-metrics-configuration>>.
 
 === Requirements for {sles4sap} 15 hosts (pull mode)
 
@@ -111,7 +119,10 @@ scrape_configs:
         url: http://localhost:4000/api/prometheus/targets
 ----
 +
-NOTE: the value of the `url` parameter above assumes that the {tr_web} service is running in the same host as {prometheus} Server.
+[NOTE]
+====
+The value of the `url` parameter above assumes that the {tr_web} service is running in the same host as {prometheus} Server.
+====
 
 . Enable and start the {prometheus} service:
 +
@@ -135,7 +146,10 @@ firewall-cmd --reload
 systemctl restart trento-web
 ----
 +
-NOTE: the value of the `PROMETHEUS_URL` parameter above assumes that the {tr_web} service is running in the same host as {prometheus} Server.
+[NOTE]
+====
+The value of the `PROMETHEUS_URL` parameter above assumes that the {tr_web} service is running in the same host as {prometheus} Server.
+====
 
 ==== Not using {prometheus} Server
 
@@ -329,9 +343,12 @@ prometheus-auth-password: <password>
 +
 Replace `<username>` and `<password>` with the credentials configured on {trserver}.
 +
-NOTE: When using the {ansible} playbook, the agent configuration is set automatically from the inventory variables.
+[NOTE]
+====
+When using the {ansible} playbook, the agent configuration is set automatically from the inventory variables.
+====
 +
-The {tragent} also supports `bearer`, `mtls`, and `none` authentication methods. See the {tragent} configuration documentation for the complete list of available parameters.
+The {tragent} also supports `bearer`, `mtls`, and `none` authentication methods. See <<sec-prometheus-metrics-configuration>> for the complete list of available parameters.
 
 . Generate the Alloy configuration and deploy it:
 +
@@ -420,3 +437,5 @@ journalctl -u alloy -f
 ----
 
 . In the {trento} web console, navigate to the host details view. The CPU and memory charts should display data after a short time.
+
+include::trento-prometheus-metrics-configuration.adoc[]
