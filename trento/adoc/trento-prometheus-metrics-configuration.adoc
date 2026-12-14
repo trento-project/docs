@@ -22,7 +22,7 @@ The following parameters control the metrics collection behavior:
 [[sec-prometheus-pull-mode-parameters-node-exporter]]
 ==== Pull mode parameters (`node_exporter`)
 
-The following parameters apply when `prometheus-mode` is set to `pull` (the default in {sles4sap} 15 SP7):
+The following parameters apply when `prometheus-mode` is set to `pull` (the default in {sles4sap} 15):
 
 `prometheus-node-exporter-target`:: Specifies IP address and port for the node exporter as `<ip_address>:<port>`. In situations where the host has multiple IP addresses and/or the exporter is listening to a port different from the default one, configuring this setting enables {prometheus} to connect to the correct IP address and port of the host. If not set, {prometheus} uses the lowest IPv4 address discovered in the host with default port 9100.
 +
