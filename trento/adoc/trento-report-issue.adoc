@@ -34,7 +34,7 @@ For K3s ({k8s}) deployments, provide the output of the {trento} support script, 
 Before proceeding, ensure your host meets the following requirements:
 
 * A {sles4sap} 15 SP4 or higher is installed.
-* Packages `jq` and `yq` are installed. The `yq` package is available in {ph}. On {sles4sap} 15 SP4 and SP5, you can also use the `python3-yq` package of the SAP Applications module.
+* Packages `jq` and `yq` are installed. The `yq` package is available in {ph}.
 * Helm is installed.
 * `kubectl` is installed and connected to the {k8s} cluster where {trserver} is running.
 
