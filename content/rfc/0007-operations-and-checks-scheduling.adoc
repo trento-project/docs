@@ -323,7 +323,7 @@ Proof of concept: {poc-repo}/pull/10[#10] (backend), {poc-repo}/pull/48[#48] (Se
 
 Each host and cluster can override the global settings with its own, of the same shape: whether the checks run periodically, and how often. Going back to the system setting removes the override, so the target follows the later changes of the global settings again.
 
-Changing it requires a new ability, `all:check_frequency`, and logs `host_checks_frequency_changed` or `cluster_checks_frequency_changed`. When a target is deregistered its settings are removed as well.
+Changing it requires a new ability for each target type, `all:host_checks_frequency` or `all:cluster_checks_frequency`, and logs `host_checks_frequency_changed` or `cluster_checks_frequency_changed`. When a target is deregistered its settings are removed as well.
 
 Proof of concept: storage in {poc-repo}/pull/20[#20] (Quantum), {poc-repo}/pull/32[#32] (Oban), {poc-repo}/pull/43[#43] (event sourced). API endpoints in {poc-repo}/pull/21[#21], {poc-repo}/pull/33[#33], {poc-repo}/pull/44[#44]. UI in {poc-repo}/pull/49[#49].
 
@@ -339,7 +339,7 @@ Two jobs run every minute, one for the hosts and one for the clusters, as today.
 
 The jobs run on every minute of the clock, so their first run after a start is at the next full minute, and targets with the same frequency are requested together, as today. The time of the last request is stored, so a restart does not change the cadence. A failed request is logged and retried at the next run. The tolerance is needed because a job never runs at exactly the same instant of the minute: with a frequency of 5 minutes, a target requested at 10:00:00.312 has only 299.993 seconds elapsed at the 10:05:00.305 run, and without the tolerance it would wait for the 10:06 run, turning 5 minutes into 6. Half a minute absorbs that, and it is short enough to never request a target one run too early.
 
-A daily job deletes the time of the last request of the deregistered hosts and clusters. Schedules, maintenance windows and the settings of a target are deleted at deregistration instead, because users created them. Each deletion is logged and correlated to the clean up, so users see why they went away. The time of the last request is bookkeeping of the scheduler, with nothing to log, so a sweep is enough. It also deletes the rows left by a missed event, and a target restored on the same day keeps its cadence.
+A daily job deletes the time of the last request of the deregistered hosts and clusters. Schedules, maintenance windows and the settings of a target are deleted at deregistration instead, because users created them. Each deletion is logged and correlated to the clean up, so users see why they went away. For the settings of a target, the first implementation relies on the deregistration entry, until the application can emit its own activities (see link:#_activity_log_and_alerts[Activity log and alerts]). The time of the last request is bookkeeping of the scheduler, with nothing to log, so a sweep is enough. It also deletes the rows left by a missed event, and a target restored on the same day keeps its cadence.
 
 PROs:
 
@@ -657,8 +657,9 @@ The same API serves the three implementations. Times are ISO 8601 in UTC. Every 
 |Request |Body |Response
 |`GET /api/v1/settings/checks_frequency` | |`{enabled, frequency, enforced_from_env}`. The frequency is kept when `enabled` is false, and it is null when `CHECKS_INTERVAL` is `disabled`
 |`PATCH /api/v1/settings/checks_frequency` |`{enabled, frequency}`, at least one of them |the same shape. A field that is not sent keeps its value. `422` for an empty body or a value that is not allowed for the unit, `409` when enforced from the environment
-|`GET /api/v1/hosts/:id/checks/schedule`, `GET /api/v1/clusters/:id/checks/schedule` | |`{override, effective, global, last_requested_at, next_execution_at}`. `override` is `{enabled, frequency}`, or null when the target follows the global settings. `effective` and `global` are `{enabled, frequency}`
-|`PUT /api/v1/hosts/:id/checks/schedule`, `PUT /api/v1/clusters/:id/checks/schedule` |`{override}` |the same shape. `override: null` goes back to the global settings
+|`GET /api/v1/hosts/:id/checks/schedule`, `GET /api/v1/clusters/:id/checks/schedule` | |`{enabled, frequency, global, next_execution_at}`: the settings in use, whether they are the global ones, and the next execution
+|`PUT /api/v1/hosts/:id/checks/schedule`, `PUT /api/v1/clusters/:id/checks/schedule` |`{enabled, frequency}` |the same shape. Sets the own settings of the target
+|`DELETE /api/v1/hosts/:id/checks/schedule`, `DELETE /api/v1/clusters/:id/checks/schedule` | |no content. The target follows the global settings again
 |`GET /api/v1/operation_schedules?target_id=`, or `?target_ids=&operation=` | |the schedules, ordered by `next_run_at`. Several targets and an operation tell whether the operation is already scheduled on them
 |`POST /api/v1/operation_schedules` |`{target_type, target_id, operation, params, starts_at, timezone, recurrence}` |`201`, the schedule with its `warnings`
 |`PUT /api/v1/operation_schedules/:id` |`{params, starts_at, timezone, recurrence}` |the schedule with its `warnings`
@@ -717,7 +718,7 @@ We also add alert emails for failed scheduled requests and failed scheduled oper
 === User interface
 
 * *Settings view*: a Check Executions section with the global checks frequency, read-only when enforced from the environment. ({poc-repo}/pull/48[#48])
-* *Check settings of a host or cluster*: the override, for users with the `all:check_frequency` ability. A "Use system setting" switch, on by default, shows the global settings. When it is off, the same switch and selects as in the Settings view set the settings of the target. Turning it on again removes the override. The checks overview of the target shows the time of the next execution from its checks schedule, fetched again on the events of the live refresh. ({poc-repo}/pull/49[#49])
+* *Check settings of a host or cluster*: the frequency of the target, and whether it uses the system setting. Users with the ability of the target type change it with the same fields as in the Settings view, and go back to the system setting with a reset. The checks overview of the target shows the time of the next execution from its checks schedule, fetched again on the events of the live refresh. ({poc-repo}/pull/49[#49])
 * *Operation modal*: a "Now / Schedule" choice with the start date and time (in the user timezone, the next full hour by default), repeat, every X, weekdays, and end condition. The modal asks for a confirmation when the operation is already scheduled on the target. Schedulable operations show a "Premium" badge. ({poc-repo}/pull/50[#50])
 * *Details views*: the schedules of the target, with change and cancel, for the users who have the ability of the operation. The list refreshes when a schedule changes. ({poc-repo}/pull/51[#51])
 * *Operations menu*: it opens even when an operation is running or the target is stale, so users can schedule. A spinner on the button shows the running operation. "Now" then relies on the forbidden modal (stale, policies) and on the running state already known to the frontend. ({poc-repo}/pull/52[#52])
