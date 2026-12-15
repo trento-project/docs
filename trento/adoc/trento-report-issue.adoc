@@ -15,7 +15,7 @@ or through the corresponding vendor, depending on their licensing model.
 
 * Report the problems under {sles4sap}{nbsp}15 or 16 and component trento.
 
-* Specify the relevant deployment option for {trserver}: {k8s}, systemd, or {ansible} deployment.
+* Specify the relevant deployment option for {trserver}: {k8s}, or systemd deployment.
 
 * Depending on your deployment type, use the corresponding procedure to collect and provide {trserver} diagnostic data:
 ** <<collecting-server-diagnostic-data-k3s>>
@@ -143,9 +143,9 @@ kubectl logs POD_NAME --namespace trento
 .. Save the generated pod descriptions and log outputs to text files to send to support.
 
 [[collecting-server-diagnostic-data-systemd]]
-=== Collecting {trserver} diagnostic data: systemd and {ansible} deployments
+=== Collecting {trserver} diagnostic data: systemd deployments
 
-For systemd and {ansible} environments, provide the output of the {trento} support plug-in, which automates the collection of logs and relevant runtime information on the server side.
+For systemd environments, provide the output of the {trento} support plug-in, which automates the collection of logs and relevant runtime information on the server side.
 
 [.procedure]
 
@@ -161,7 +161,7 @@ zypper install supportutils-plugin-trento
 +
 [NOTE]
 ====
-In systemd and {ansible} deployments, the {trento} support plug-in also generates a scenario dump when you run it.
+In systemd scenarios, the {trento} support plug-in also generates a scenario dump when you run it.
 ====
 
 . Save the generated output to send to support for analysis.

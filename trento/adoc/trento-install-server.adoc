@@ -8,8 +8,11 @@ include::product-attributes.adoc[]
 
 Supported deployment methods:
 
-* <<sec-trento-k8s-deployment>>
-* <<sec-systemd-deployment>>
+* *{k8s}*: Deploy on a {k8s} cluster using the provided Helm chart. See <<sec-trento-k8s-deployment>>.
+* *systemd*: Install from RPM packages as systemd services:
+** Manually. See  <<sec-systemd-deployment>>.
+** Automatically. See <<sec-ansible-deployment>>
+(which can also automate {tragent} deployments).
 
 include::trento-kubernetes-install.adoc[]
 include::trento-systemd-install.adoc[]
