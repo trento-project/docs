@@ -1,7 +1,7 @@
 include::product-attributes.adoc[]
 
 [[sec-trento-uninstall-ansible]]
-=== Uninstalling {trserver} deployed with {ansible}
+==== Uninstalling {trserver} deployed with {ansible}
 :revdate: 2026-12-11
 
 To revert a {trserver} installation that you performed with the {ansible} playbooks, run the `cleanup` playbook with the inventory that you used for the installation:
