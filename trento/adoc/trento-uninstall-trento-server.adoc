@@ -10,9 +10,8 @@ The procedure to uninstall the {trserver} depends on the deployment type: {k8s} 
 
 include::partials/kubernetes-namespace.adoc[]
 
-If {trserver} was deployed manually, you need to uninstall it manually.
-If {trserver} was deployed using the Helm chart, you can also use Helm
-to uninstall it as follows:
+If the {trserver} container images were deployed manually, you need to uninstall them manually.
+If the {trserver} container images were deployed using the Helm chart, you can also use Helm to uninstall them as follows:
 
 [source,bash]
 ----
@@ -22,6 +21,15 @@ helm uninstall trento-server --namespace trento
 ==== Uninstalling {trserver} deployed manually as systemd services
 
 If you installed {trserver} manually from RPM packages, you also need to uninstall it manually.
+
+. If you installed {tr_mcp}, stop its service, remove the package and delete its configuration file:
++
+[source,bash]
+----
+sudo systemctl stop mcp-server-trento
+sudo zypper remove mcp-server-trento
+sudo rm -f /etc/trento/mcp-server-trento
+----
 
 . Stop the {trserver} services:
 +
@@ -44,11 +52,7 @@ sudo zypper remove trento-web trento-wanda
 sudo rm -f /etc/trento/trento-web /etc/trento/trento-wanda
 ----
 
-. Remove additional {trento} packages, if you installed any:
-
-** *{tr_mcp}:* If installed, stop the `mcp-server-trento` service, remove the `mcp-server-trento` package and delete the `/etc/trento/mcp-server-trento` configuration file.
-
-** *Other optional {trento} packages:* Remove any remaining optional {trento} packages, such as `supportutils-plugin-trento`.
+. Remove additional {trento} packages, if you installed any, such as `supportutils-plugin-trento`.
 
 . _(Optional)_ Clean up the {trserver} resources in {postgresql}, {rabbitmq} and {nginx}, or disable and remove those services if they were installed specifically for {trento}.
 
