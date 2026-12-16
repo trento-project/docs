@@ -2,11 +2,11 @@ include::product-attributes.adoc[]
 
 [[sec-trento-uninstall-trentoserver]]
 === Uninstalling {trserver}
-:revdate: 2026-12-11
+:revdate: 2026-12-16
 
-The procedure to uninstall the {trserver} depends on the deployment
-type: {k8s}, systemd, or {ansible}. The section covers {k8s}
-deployments.
+The procedure to uninstall the {trserver} depends on the deployment type: {k8s} or systemd (manual or {ansible} deployment).
+
+==== Uninstalling {trserver} deployed on {k8s}
 
 include::partials/kubernetes-namespace.adoc[]
 
@@ -14,11 +14,42 @@ If {trserver} was deployed manually, you need to uninstall it manually.
 If {trserver} was deployed using the Helm chart, you can also use Helm
 to uninstall it as follows:
 
-====
 [source,bash]
 ----
 helm uninstall trento-server --namespace trento
 ----
-====
 
-If {trserver} was deployed with {ansible}, see <<sec-trento-uninstall-ansible>>.
+==== Uninstalling {trserver} deployed manually as systemd services
+
+If you installed {trserver} manually from RPM packages, you also need to uninstall it manually.
+
+. Stop the {trserver} services:
++
+[source,bash]
+----
+sudo systemctl stop trento-web trento-wanda
+----
+
+. Remove the packages:
++
+[source,bash]
+----
+sudo zypper remove trento-web trento-wanda
+----
+
+. Remove the configuration files:
++
+[source,bash]
+----
+sudo rm -f /etc/trento/trento-web /etc/trento/trento-wanda
+----
+
+. Remove additional {trento} packages, if you installed any:
+
+** *{tr_mcp}:* If installed, stop the `mcp-server-trento` service, remove the `mcp-server-trento` package and delete the `/etc/trento/mcp-server-trento` configuration file.
+
+** *Other optional {trento} packages:* Remove any remaining optional {trento} packages, such as `supportutils-plugin-trento`.
+
+. _(Optional)_ Clean up the {trserver} resources in {postgresql}, {rabbitmq} and {nginx}, or disable and remove those services if they were installed specifically for {trento}.
+
+include::trento-uninstall-ansible.adoc[]
