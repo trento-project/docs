@@ -10,7 +10,7 @@ include::partials/kubernetes-namespace.adoc[]
 
 ====== Enable the {tr_mcp}
 
-When installing {trserver} following the instructions in <<sec-trento-k8s-deployment>>, the {tr_mcp} is disabled by default. Enable it by passing `--set trento-mcp-server.enabled=true`:
+When installing {trserver} following the instructions in xref:trento-kubernetes-install.adoc#sec-trento-k8s-deployment[{k8s} deployment], the {tr_mcp} is disabled by default. Enable it by passing `--set trento-mcp-server.enabled=true`:
 
 ====
 [source,bash]

@@ -118,4 +118,4 @@ A notification appears on the screen to inform you if the email delivery succeed
 
 The system also records the test results in the activity log. Successful tests are logged with an `info` severity, while failed tests are logged as `critical`.
 
-If a test fails, you can check the `"reason"` field in the activity log metadata for troubleshooting details. See <<sec-activity-log-entries>> for how to view this metadata inside the *Activity Details* window.
+If a test fails, you can check the `"reason"` field in the activity log metadata for troubleshooting details. See xref:trento-activity-log.adoc#sec-activity-log-entries[Understanding an Activity Log entry] for how to view this metadata inside the *Activity Details* window.

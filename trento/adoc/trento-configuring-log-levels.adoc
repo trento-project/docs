@@ -10,7 +10,7 @@ You can adjust the level of detail that {trserver} components write to their log
 ====
 The {tr_mcp} has a separate implementation with its own configuration options and naming conventions, using verbosity instead of log level. The configuration settings described in this section, such as `global.logLevel` in Helm or `trento_log_level` in Ansible, do not influence {tr_mcp}.
 
-To set the log level of the {tr_mcp} with its own options, see the documentation at <<sec-trento-mcp-integration>>.
+To set the log level of the {tr_mcp} with its own options, see the documentation at xref:trento-mcp-integration.adoc#sec-trento-mcp-integration[MCP integration].
 ====
 
 [[available-log-levels]]
@@ -34,7 +34,7 @@ The following log levels are available, listed from lowest to highest severity:
 ====
 Log level changes apply only to new traces. Diagnostic data collected from a component that ran at the `info` level does not contain the `debug` traces that support might need.
 
-To gather the needed logs, set the log level to `debug` and reproduce the issue. For more information about collecting diagnostic data, see <<trento-report-issue>>.
+To gather the needed logs, set the log level to `debug` and reproduce the issue. For more information about collecting diagnostic data, see xref:trento-report-issue.adoc#trento-report-issue[Reporting an issue].
 
 After the diagnostic data is collected, we recommend setting the level back to `info` to prevent excessive disk consumption.
 ====
@@ -75,7 +75,7 @@ helm upgrade \
    ...
 ----
 
-To set the log level of the {tr_mcp}, see <<mcp-adjust-log-verbosity>>.
+To set the log level of the {tr_mcp}, see xref:trento-mcp-install-kubernetes.adoc#mcp-adjust-log-verbosity[Adjust Log Verbosity].
 
 [[log-levels-systemd]]
 ==== Configuring log levels on systemd deployments
@@ -99,12 +99,12 @@ systemctl restart trento-web
 systemctl restart trento-wanda
 ----
 
-To set the log level of the {tr_mcp}, see <<mcp-systemd-configure>>.
+To set the log level of the {tr_mcp}, see xref:trento-mcp-install-systemd.adoc#mcp-systemd-configure[Configure {tr_mcp}].
 
 [[configuring-log-levels-ansible]]
 ==== Configuring log levels with Ansible
 
-For Ansible deployments, the log level is a role-level variable. Set it in the `vars:` section of the inventory file, or pass it on the command line with `--extra-vars`. For more information about role-level variables, see <<ansible-role-level-configuration>>.
+For Ansible deployments, the log level is a role-level variable. Set it in the `vars:` section of the inventory file, or pass it on the command line with `--extra-vars`. For more information about role-level variables, see xref:trento-ansible-install.adoc#ansible-role-level-configuration[Role-level configuration].
 
 * To use the same log level for {tr_web} and {tr_wanda}, set the `trento_log_level` variable:
 +

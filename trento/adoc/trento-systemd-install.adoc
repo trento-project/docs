@@ -260,7 +260,7 @@ CHECKS_SERVICE_BASE_URL=/wanda
 OAS_SERVER_URL=https://trento.example.com
 ----
 
-** The `LOG_LEVEL` variable sets how much detail {tr_web} writes to the log. The default value is `info`. For more information, see <<sec-configuring-log-levels>>.
+** The `LOG_LEVEL` variable sets how much detail {tr_web} writes to the log. The default value is `info`. For more information, see xref:trento-administration.adoc#sec-configuring-log-levels[Configuring log levels].
 
 ** The `TRENTO_WEB_ORIGIN` variable configures internal functionalities such as the interactive API portal, websockets, or certificate generation.
 +
@@ -281,7 +281,7 @@ in the web interface.
 *** The password must not contain 4 consecutive  numbers or letters (for example, 1234, abcd, ABCD)
 
 ** The `ENABLE_ALERTING` variable enables the 
-https://www.trento-project.io/docs/web/Alerting/alerting.html[alerting system to receive email notifications]. For more information, see <<sec-enabling-email-alerts>>.
+https://www.trento-project.io/docs/web/Alerting/alerting.html[alerting system to receive email notifications]. For more information, see xref:trento-initial-config.adoc#sec-enabling-email-alerts[Enabling email alerts].
 
 . Create the `/etc/trento/trento-wanda` configuration file. For example:
 +

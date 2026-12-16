@@ -161,7 +161,7 @@ Contributes only when {trento} discovers an {sap} workload on the host. `{saptun
 
 Available software updates::
 Contributes only when connection data for SUSE Multi-Linux Manager is saved under
-the *Settings* menu. For more information, see <<sec-integration-with-suse-multi-linux-manager>>.
+the *Settings* menu. For more information, see xref:trento-smlm-integration.adoc#sec-integration-with-suse-multi-linux-manager[{smlm} integration].
 +
 [options="header"]
 |===
@@ -400,7 +400,7 @@ Why is the host showing a warning for `{saptune}`?::
 This happens when {trento} discovers an {sap} workload on the host, and either `{saptune}` is not installed, the installed version is older than 3.1, or no tuning solution is applied to the host. If the host shows a _critical_ value instead, it means the tuning status is not compliant. In this last case, run `saptune note verify` on the host for further details.
 
 The Activity Log is becoming cluttered with old events. Can old events be cleared automatically?::
-{tr_web} allows you to configure automatic retention limits to manage storage consumption and reduce clutter. For steps on how to do this, see <<sec-activity-log>>.
+{tr_web} allows you to configure automatic retention limits to manage storage consumption and reduce clutter. For steps on how to do this, see xref:trento-activity-log.adoc#sec-activity-log[Tracking events with the Activity Log].
 
 What is the fastest way to investigate email alerts, such as "Host stopped reporting" or "Cluster needs attention"?::
 These alerts are triggered by {trento}'s event-driven architecture when a _stale_ or _critical_ value is detected. For the fastest way to investigate, see <<sec-trento-finding-health-issue>>.
@@ -409,7 +409,7 @@ How are pending software updates applied for hosts shown in {trento}?::
 While {tr_web} shows when updates are missing and flags the health as a _warning_ or _critical_, the actual patching is managed by SUSE Multi-Linux Manager. Log into your SUSE Multi-Linux Manager interface to view and apply the specific packages for that host.
 
 Why is the host name of a registered host rotating among different names?::
-This behavior happens when different hosts with the same machine ID are registered with {trento}. Machine IDs must be unique across the {trento} landscape. For more information, see <<sec-trento-agent-requirements>>.
+This behavior happens when different hosts with the same machine ID are registered with {trento}. Machine IDs must be unique across the {trento} landscape. For more information, see xref:trento-requirements.adoc#sec-trento-agent-requirements[{tragent} requirements].
 
 A decommissioned {sap} system or {hana} database still appears in the console. How can I remove it?::
 An easy way to remove a decommissioned {sap} system or {hana} database is to stop the {tragent} in all the relevant hosts and clean them up from the console. But this also removes the hosts.
@@ -417,4 +417,4 @@ An easy way to remove a decommissioned {sap} system or {hana} database is to sto
 If you plan to continue using these hosts then you must uninstall the decommissioned {sap} system or {hana} database following the corresponding {sap} procedure. Once uninstalled, the instances show as not found and you can remove them from the console. For more information, see <<sec-housekeeping>>.
 
 Which data should be collected before reporting an issue with {trento} itself?::
-For information on which data to collect for support, see <<trento-report-issue>>.
+For information on which data to collect for support, see xref:trento-report-issue.adoc#trento-report-issue[Reporting an issue].

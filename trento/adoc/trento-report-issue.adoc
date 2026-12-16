@@ -24,7 +24,7 @@ or through the corresponding vendor, depending on their licensing model.
 +
 [NOTE]
 ====
-If the issue is reproducible, set the log level of the affected components to `debug`, reproduce the issue and then collect the diagnostic data. Traces written before the change are not affected by the new level. For more information, see <<sec-configuring-log-levels>>.
+If the issue is reproducible, set the log level of the affected components to `debug`, reproduce the issue and then collect the diagnostic data. Traces written before the change are not affected by the new level. For more information, see xref:trento-configuring-log-levels.adoc#sec-configuring-log-levels[Configuring log levels].
 ====
 
 * If the issue involves a particular {tragent} or a component discovered by it, you must also provide <<collecting-agent-diagnostic-data, {tragent} diagnostic data>>.

@@ -6,9 +6,9 @@ include::product-attributes.adoc[]
 
 Users with the `all:settings` permission can use the *Settings* view of {tr_web} to modify the following:
 
-* API key. See <<sec-trento-rotating-apikeys>>.
-* Connection data for SUSE Multi-Linux Manager. See <<sec-integration-with-suse-multi-linux-manager>>.
-* Retention time for Activity Log entries. See <<sec-activity-log-retention>>.
+* API key. See xref:trento-rotate-api-keys.adoc#sec-trento-rotating-apikeys[Rotating API keys].
+* Connection data for SUSE Multi-Linux Manager. See xref:trento-smlm-integration.adoc#sec-integration-with-suse-multi-linux-manager[{smlm} integration].
+* Retention time for Activity Log entries. See xref:trento-activity-log.adoc#sec-activity-log-retention[Modifying log retention time].
 * Settings required for sending alerts via email. See <<sec-enabling-email-alerts>>.
 +
 If any of the email settings are specified through environment variables, the
