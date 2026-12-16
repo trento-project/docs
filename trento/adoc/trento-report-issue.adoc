@@ -17,7 +17,10 @@ or through the corresponding vendor, depending on their licensing model.
 
 * Specify the relevant deployment option for {trserver}: {k8s}, or systemd deployment.
 
-* Depending on your deployment type, use the corresponding procedure to collect and provide either <<collecting-server-diagnostic-data-k3s, K3s server diagnostic data>> or <<collecting-server-diagnostic-data-systemd, systemd server diagnostic data>>.
+* Depending on your deployment type, use the corresponding procedure to collect and provide {trserver} diagnostic data:
+** <<collecting-server-diagnostic-data-k3s>>
+** <<collecting-server-diagnostic-data-systemd>>
+
 +
 [NOTE]
 ====
@@ -146,7 +149,7 @@ For systemd environments, provide the output of the {trento} support plug-in, wh
 
 [.procedure]
 
-. Install the plug-in package:
+. Ensure the plug-in package is installed:
 +
 [source,bash]
 ----
@@ -156,7 +159,10 @@ zypper install supportutils-plugin-trento
 
 . Run the `supportconfig` command to call the plug-in. For more information on how to run this command, see https://documentation.suse.com/smart/systems-management/html/supportconfig/index.html.
 +
-NOTE: In systemd scenarios, the {trento} support plug-in also generates a scenario dump when you run it.
+[NOTE]
+====
+In systemd scenarios, the {trento} support plug-in also generates a scenario dump when you run it.
+====
 
 . Save the generated output to send to support for analysis.
 

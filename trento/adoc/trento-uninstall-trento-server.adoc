@@ -4,9 +4,8 @@ include::product-attributes.adoc[]
 === Uninstalling {trserver}
 :revdate: 2026-12-11
 
-
 The procedure to uninstall the {trserver} depends on the deployment
-type: {k8s} or systemd. The section covers {k8s}
+type: {k8s}, systemd, or {ansible}. The section covers {k8s}
 deployments.
 
 include::partials/kubernetes-namespace.adoc[]
@@ -21,3 +20,5 @@ to uninstall it as follows:
 helm uninstall trento-server --namespace trento
 ----
 ====
+
+If {trserver} was deployed with {ansible}, see <<sec-trento-uninstall-ansible>>.
