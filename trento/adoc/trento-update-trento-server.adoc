@@ -12,7 +12,7 @@ Consider the following when performing an update:
 
 * Before updating {trserver}, ensure that all the {tragent}s in the
 environment are supported by the target version. For more information,
-see section <<sec-trento-compatibility-matrix>>.
+see section xref:trento-compatibility.adoc#sec-trento-compatibility-matrix[Compatibility matrix between {trserver} and {tragent}s].
 * When updating {trento} to version 2.4 or higher, the admin password
 may need to be adjusted to follow the rules described in the User
 Management section.

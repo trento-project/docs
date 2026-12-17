@@ -18,4 +18,4 @@ Additionally, the *Profile* view also provides settings for the following featur
 
 * Personal access tokens for API access. For more information, see <<sec-trento-personal-access-tokens>>.
 * Analytics collection. For more information, see <<sec-trento-analytics>>.
-* The {liz} AI assistant. For more information, see <<sec-trento-liz-ai-assistant>>.
+* The {liz} AI assistant. For more information, see xref:trento-liz-ai-assistant.adoc#sec-trento-liz-ai-assistant[{liz} AI assistant in {tr_web}].

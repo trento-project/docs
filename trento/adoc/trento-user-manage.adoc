@@ -30,7 +30,7 @@ Multi-factor authentication::
 For added security, local users can enable MFA in their *Profile* view. User managers cannot enable MFA for other users, but they can disable MFA for accounts to restore lost access.
 
 Single Sign-On accounts::
-Third-party identity providers (IDP) manage authentication entirely when configured. {trento} user managers only control the local permissions for these SSO users. For more information, see <<integrating-single-sign-on>>.
+Third-party identity providers (IDP) manage authentication entirely when configured. {trento} user managers only control the local permissions for these SSO users. For more information, see xref:trento-sso-integration.adoc#integrating-single-sign-on[Single Sign-On integration].
 
 [[sec-trento-user-authorization]]
 ===== Default access and permissions

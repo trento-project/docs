@@ -13,7 +13,7 @@ You can deploy {trserver} on a {k8s} cluster using the Helm chart, or install it
 ====
 The installation instructions guide you through configuring only the required options.
 
-You can also configure additional features during or after the installation. To configure these features during your initial installation rather than adjusting them later, review the relevant sections in <<sec-trento-initial-config>> and <<sec-trento-administration>>.
+You can also configure additional features during or after the installation. To configure these features during your initial installation rather than adjusting them later, review the relevant sections in xref:trento-initial-config.adoc#sec-trento-initial-config[Initial configuration] and xref:trento-administration.adoc#sec-trento-administration[Administration and personal settings].
 ====
 
 include::trento-install-server.adoc[]

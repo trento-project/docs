@@ -142,7 +142,7 @@ The `ansible-trento` package provides an {ansible} role for every one of these c
 `cleanup`::
   Tries to undo operations performed by the `server` and `site` playbooks.
   It only reverts a subset of the operations.
-  For details, see <<sec-trento-uninstall-ansible>>.
+  For details, see xref:trento-uninstall-trento-server.adoc#sec-trento-uninstall-ansible[Uninstalling {trserver} deployed with {ansible}].
 
 [[ansible-inventory]]
 ==== Setting up the inventory

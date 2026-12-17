@@ -41,7 +41,7 @@ helm upgrade \
 [NOTE]
 ====
 The examples in this section deliver an installation of {trserver} without {prometheus}. If you want to have {prometheus}
-installed and enabled along {trserver} refer to <<sec-prometheus-integration>>.
+installed and enabled along {trserver} refer to xref:trento-integration-prometheus.adoc#sec-prometheus-integration[{prometheus} integration].
 ====
 
 . Install Helm:
@@ -78,14 +78,14 @@ Uses the provided hostname (for example, `trento.example.com`) to configure inte
 Sets the initial password for the default admin account to access the {trento} console.
 
 `prometheus.enabled`::::
-Enables or disables the deployment of Prometheus. For more information, see <<sec-prometheus-integration>>.
+Enables or disables the deployment of Prometheus. For more information, see xref:trento-integration-prometheus.adoc#sec-prometheus-integration[{prometheus} integration].
 
 . To verify that the {trserver} installation was successful, open the URL of the {tr_web} (`\http://TRENTO_SERVER_HOSTNAME`) from a workstation on the {sap} administrator's LAN.
 
 [[sec-trento-install-trentoserver-on-k3s]]
 ===== Installing {trserver} on K3s
 
-If you do not have a {k8s} cluster, or you have one but you do not want to use it for {trento}, you can use {suse} Rancher's K3s as an alternative. To deploy {trserver} on K3s, you need a server or VM (see <<sec-trento-server-requirements>> for minimum requirements) and follow the steps in the following procedure.
+If you do not have a {k8s} cluster, or you have one but you do not want to use it for {trento}, you can use {suse} Rancher's K3s as an alternative. To deploy {trserver} on K3s, you need a server or VM (see xref:trento-requirements.adoc#sec-trento-server-requirements[{trserver} requirements] for minimum requirements) and follow the steps in the following procedure.
 
 [IMPORTANT]
 ====
@@ -158,7 +158,7 @@ Uses the provided hostname (for example, `trento.example.com`) to configure inte
 Sets the initial password for the default admin account to access the {trento} console.
 
 `prometheus.enabled`::::
-Enables or disables the deployment of Prometheus. For more information, see <<sec-prometheus-integration>>.
+Enables or disables the deployment of Prometheus. For more information, see xref:trento-integration-prometheus.adoc#sec-prometheus-integration[{prometheus} integration].
 
 . Monitor the creation and start-up of the {trserver} pods, and wait until they are ready and running:
 +
@@ -239,7 +239,7 @@ helm upgrade \
    ...
 ----
 
-. Additional steps are required on the Agent side. See <<agent-enabling-ssl,the {tragent} SSL configuration step>>.
+. Additional steps are required on the Agent side. See xref:trento-installation.adoc#agent-enabling-ssl[the {tragent} SSL configuration step].
 
 For more information about TLS in Ingress, see https://kubernetes.io/docs/concepts/services-networking/ingress/#tls
 

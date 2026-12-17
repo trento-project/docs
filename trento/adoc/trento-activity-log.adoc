@@ -110,7 +110,7 @@ This includes for example:
 This permission controls a privacy-related access level. For
 users without this permission, only their own user name and the user `system` is visible in the Activity Log.
 
-For more information about permissions, see <<sec-trento-user-management>>.
+For more information about permissions, see xref:trento-user-manage.adoc#sec-trento-user-management[User management and access permissions].
 
 [[sec-activity-log-retention]]
 === Modifying log retention time
