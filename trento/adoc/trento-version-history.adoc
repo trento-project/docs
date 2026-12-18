@@ -22,6 +22,8 @@ https://github.com/trento-project/checks/releases.
 https://github.com/trento-project/mcp-server/releases.
 * For changes in the {tragent}, visit
 https://github.com/trento-project/agent/releases.
+* For changes in the {trento} support tools, visit
+https://github.com/trento-project/support/releases.
 
 **Packaging and deployment**
 
@@ -33,7 +35,7 @@ https://github.com/trento-project/ansible/releases.
 [indent=-1]
 
 Version 3.2 (released on 2026/11/05, last updated: 2026/12/17)::
- Includes {helm} chart 3.2.1, {tr_web} component 3.2.1, orchestration engine ({wanda}) 2.2.1, compliance checks 1.4.0, {mcp} 1.2.0, {tragent} 3.2.1, and {trento} {ansible} 1.1.0 with the following highlights:
+ Includes {helm} chart 3.2.1, {tr_web} component 3.2.1, orchestration engine ({wanda}) 2.2.1, compliance checks 1.4.0, {mcp} 1.2.0, {tragent} 3.2.1, {trento} {ansible} 1.1.0, and {trento} support plug-in (`supportutils-plugin-trento`) 3.2.1 with the following highlights:
 
   * {liz}, an AI assistant built into {tr_web}
   * Persistent filters and number of items per page settings across {tr_web} console views within a session
